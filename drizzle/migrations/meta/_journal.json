@@ -8,6 +8,13 @@
       "when": 1792717113331,
       "tag": "0000_create_terms_acceptances",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1795528860653,
+      "tag": "0001_tighten_premium_and_photo_access",
+      "breakpoints": true
     }
   ]
 }
