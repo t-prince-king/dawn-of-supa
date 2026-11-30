@@ -6,10 +6,10 @@ import { PRIVACY_POLICY_VERSION } from "@/lib/terms";
 export const Route = createFileRoute("/privacy")({
   head: () => ({
     meta: [
-      { title: "Privacy Policy — ScrapSpot" },
-      { name: "description", content: "How ScrapSpot handles your data." },
-      { property: "og:title", content: "Privacy Policy — ScrapSpot" },
-      { property: "og:description", content: "How ScrapSpot handles your data." },
+      { title: "Privacy Policy — Scrap Request" },
+      { name: "description", content: "How Scrap Request handles your data." },
+      { property: "og:title", content: "Privacy Policy — Scrap Request" },
+      { property: "og:description", content: "How Scrap Request handles your data." },
     ],
   }),
   component: PrivacyPage,
@@ -25,7 +25,7 @@ function PrivacyPage() {
         <div className="mt-6 rounded-md border border-border bg-muted/40 p-4 text-sm text-muted-foreground">
           <p className="font-medium text-foreground">Placeholder — not yet legal advice-reviewed text.</p>
           <p className="mt-2">
-            The ScrapSpot Privacy Policy has not been written yet. Replace this page with your
+            The Scrap Request Privacy Policy has not been written yet. Replace this page with your
             final policy before launch. Until then, the basics of how the app handles data:
           </p>
           <ul className="mt-2 list-disc space-y-1 pl-5">

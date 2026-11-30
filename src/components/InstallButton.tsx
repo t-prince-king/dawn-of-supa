@@ -57,13 +57,13 @@ export function InstallButton() {
     <>
       <Button variant="secondary" size="lg" className="w-full" onClick={install}>
         <Download className="h-5 w-5" />
-        Install ScrapSpot
+        Install Scrap Request
       </Button>
 
       <Dialog open={showIosHelp} onOpenChange={setShowIosHelp}>
         <DialogContent className="max-w-sm">
           <DialogHeader>
-            <DialogTitle>Add ScrapSpot to your home screen</DialogTitle>
+            <DialogTitle>Add Scrap Request to your home screen</DialogTitle>
             <DialogDescription>
               On iPhone and iPad, Safari adds apps from the Share menu.
             </DialogDescription>
@@ -71,7 +71,7 @@ export function InstallButton() {
           <ol className="space-y-3 text-sm text-muted-foreground">
             <li className="flex items-center gap-2">
               <Share className="h-4 w-4 shrink-0 text-primary" />
-              1. Open ScrapSpot in Safari and tap the Share button.
+              1. Open Scrap Request in Safari and tap the Share button.
             </li>
             <li className="flex items-center gap-2">
               <Plus className="h-4 w-4 shrink-0 text-primary" />
@@ -79,7 +79,7 @@ export function InstallButton() {
             </li>
             <li className="flex items-center gap-2">
               <Download className="h-4 w-4 shrink-0 text-primary" />
-              3. Tap “Add”. ScrapSpot now opens like an app.
+              3. Tap “Add”. Scrap Request now opens like an app.
             </li>
           </ol>
         </DialogContent>

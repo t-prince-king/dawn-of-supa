@@ -14,13 +14,13 @@ import { Label } from "@/components/ui/label";
 export const Route = createFileRoute("/auth")({
   head: () => ({
     meta: [
-      { title: "Sign in — ScrapSpot" },
+      { title: "Sign in — Scrap Request" },
       {
         name: "description",
-        content: "Sign in or create a free ScrapSpot account to post reusable items near you.",
+        content: "Sign in or create a free Scrap Request account to post reusable items near you.",
       },
-      { property: "og:title", content: "Sign in — ScrapSpot" },
-      { property: "og:description", content: "Create a free account to post items on ScrapSpot." },
+      { property: "og:title", content: "Sign in — Scrap Request" },
+      { property: "og:description", content: "Create a free account to post items on Scrap Request." },
     ],
   }),
   component: AuthPage,

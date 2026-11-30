@@ -6,10 +6,10 @@ import { TERMS_OF_SERVICE_VERSION } from "@/lib/terms";
 export const Route = createFileRoute("/terms")({
   head: () => ({
     meta: [
-      { title: "Terms of Service — ScrapSpot" },
-      { name: "description", content: "The terms that apply when you use ScrapSpot." },
-      { property: "og:title", content: "Terms of Service — ScrapSpot" },
-      { property: "og:description", content: "The terms that apply when you use ScrapSpot." },
+      { title: "Terms of Service — Scrap Request" },
+      { name: "description", content: "The terms that apply when you use Scrap Request." },
+      { property: "og:title", content: "Terms of Service — Scrap Request" },
+      { property: "og:description", content: "The terms that apply when you use Scrap Request." },
     ],
   }),
   component: TermsPage,
@@ -25,11 +25,11 @@ function TermsPage() {
         <div className="mt-6 rounded-md border border-border bg-muted/40 p-4 text-sm text-muted-foreground">
           <p className="font-medium text-foreground">Placeholder — not yet legal advice-reviewed text.</p>
           <p className="mt-2">
-            The ScrapSpot Terms of Service have not been written yet. Replace this page with your
+            The Scrap Request Terms of Service have not been written yet. Replace this page with your
             final legal terms before launch. Until then, the key rules of the service are:
           </p>
           <ul className="mt-2 list-disc space-y-1 pl-5">
-            <li>You must be 18 years or older to use ScrapSpot.</li>
+            <li>You must be 18 years or older to use Scrap Request.</li>
             <li>Only post items you own and are allowed to give away or sell.</li>
             <li>Do not post illegal, dangerous or misleading items.</li>
             <li>Arrange pickups politely and at your own risk.</li>

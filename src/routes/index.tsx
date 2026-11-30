@@ -14,13 +14,13 @@ import { Card } from "@/components/ui/card";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "ScrapSpot — Find What's Worth Saving" },
+      { title: "Scrap Request — Find What's Worth Saving" },
       {
         name: "description",
         content:
           "Post unwanted reusable items with a photo and location so neighbours can salvage them. Free, map-based and privacy-friendly.",
       },
-      { property: "og:title", content: "ScrapSpot — Find What's Worth Saving" },
+      { property: "og:title", content: "Scrap Request — Find What's Worth Saving" },
       {
         property: "og:description",
         content: "Post reusable items near you, or find free items worth saving on a map.",
@@ -53,7 +53,7 @@ function Home() {
           </div>
 
           <h1 className="mt-4 text-4xl font-extrabold tracking-tight text-foreground">
-            ScrapSpot
+            Scrap Request
           </h1>
           <p className="mt-2 text-lg font-medium text-muted-foreground">
             Find What's Worth Saving.

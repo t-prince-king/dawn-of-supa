@@ -13,13 +13,13 @@ export const Route = createFileRoute("/reset-password")({
   ssr: false,
   head: () => ({
     meta: [
-      { title: "Set a new password — ScrapSpot" },
+      { title: "Set a new password — Scrap Request" },
       {
         name: "description",
-        content: "Choose a new password for your ScrapSpot account.",
+        content: "Choose a new password for your Scrap Request account.",
       },
-      { property: "og:title", content: "Set a new password — ScrapSpot" },
-      { property: "og:description", content: "Choose a new ScrapSpot password." },
+      { property: "og:title", content: "Set a new password — Scrap Request" },
+      { property: "og:description", content: "Choose a new Scrap Request password." },
       { name: "robots", content: "noindex" },
     ],
   }),

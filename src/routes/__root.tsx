@@ -80,14 +80,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "ScrapSpot — Find What's Worth Saving" },
+      { title: "Scrap Request — Find What's Worth Saving" },
       {
         name: "description",
         content:
           "Post unwanted reusable items with a photo and location for others to find and salvage.",
       },
       { name: "theme-color", content: "#16a34a" },
-      { property: "og:title", content: "ScrapSpot — Find What's Worth Saving" },
+      { property: "og:title", content: "Scrap Request — Find What's Worth Saving" },
       {
         property: "og:description",
         content: "Post reusable items near you, or find free items worth saving on a map.",

@@ -12,10 +12,10 @@ import { Card } from "@/components/ui/card";
 export const Route = createFileRoute("/admin")({
   head: () => ({
     meta: [
-      { title: "Admin dashboard — ScrapSpot" },
-      { name: "description", content: "Moderate ScrapSpot listings and review premium interest." },
-      { property: "og:title", content: "Admin dashboard — ScrapSpot" },
-      { property: "og:description", content: "Internal moderation tools for ScrapSpot." },
+      { title: "Admin dashboard — Scrap Request" },
+      { name: "description", content: "Moderate Scrap Request listings and review premium interest." },
+      { property: "og:title", content: "Admin dashboard — Scrap Request" },
+      { property: "og:description", content: "Internal moderation tools for Scrap Request." },
       { name: "robots", content: "noindex" },
     ],
   }),
@@ -86,7 +86,7 @@ function AdminPage() {
         <main className="mx-auto max-w-md px-4 py-12 text-center">
           <h1 className="text-2xl font-bold text-foreground">Admins only</h1>
           <p className="mt-2 text-sm text-muted-foreground">
-            This page is for ScrapSpot moderators.
+            This page is for Scrap Request moderators.
           </p>
           <Button className="mt-6" asChild>
             <Link to="/">Go home</Link>

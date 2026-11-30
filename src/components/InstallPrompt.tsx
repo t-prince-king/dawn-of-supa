@@ -47,7 +47,7 @@ export function InstallPrompt() {
     <Card className="fixed inset-x-4 bottom-4 z-50 mx-auto flex max-w-md items-center gap-3 p-4 shadow-lg">
       <Download className="h-6 w-6 shrink-0 text-primary" />
       <div className="min-w-0 flex-1">
-        <p className="text-sm font-semibold text-foreground">Want ScrapSpot on your phone?</p>
+        <p className="text-sm font-semibold text-foreground">Want Scrap Request on your phone?</p>
         <p className="text-xs text-muted-foreground">Install it like an app — no app store needed.</p>
       </div>
       <Button size="sm" onClick={installApp}>

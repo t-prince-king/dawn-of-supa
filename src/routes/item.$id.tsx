@@ -26,12 +26,12 @@ import { Card } from "@/components/ui/card";
 export const Route = createFileRoute("/item/$id")({
   head: () => ({
     meta: [
-      { title: "Item details — ScrapSpot" },
+      { title: "Item details — Scrap Request" },
       {
         name: "description",
-        content: "See the photo, description and approximate location of a free item on ScrapSpot.",
+        content: "See the photo, description and approximate location of a free item on Scrap Request.",
       },
-      { property: "og:title", content: "Item details — ScrapSpot" },
+      { property: "og:title", content: "Item details — Scrap Request" },
       {
         property: "og:description",
         content: "Photo, description and directions for a free reusable item.",
@@ -113,7 +113,7 @@ function ItemPage() {
   async function shareListing() {
     if (!listing) return;
     const url = `${window.location.origin}/item/${listing.id}`;
-    const title = `${listing.category} on ScrapSpot`;
+    const title = `${listing.category} on Scrap Request`;
     try {
       if (typeof navigator !== "undefined" && navigator.share) {
         await navigator.share({ title, text: title, url });

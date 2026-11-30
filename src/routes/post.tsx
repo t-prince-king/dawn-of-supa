@@ -19,12 +19,12 @@ import { Textarea } from "@/components/ui/textarea";
 export const Route = createFileRoute("/post")({
   head: () => ({
     meta: [
-      { title: "Post an item — ScrapSpot" },
+      { title: "Post an item — Scrap Request" },
       {
         name: "description",
         content: "Give away reusable items in seconds: add a photo, pick a category, share your area.",
       },
-      { property: "og:title", content: "Post an item — ScrapSpot" },
+      { property: "og:title", content: "Post an item — Scrap Request" },
       {
         property: "og:description",
         content: "Add a photo and category so neighbours can salvage your item.",

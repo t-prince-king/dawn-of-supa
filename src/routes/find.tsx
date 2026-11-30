@@ -18,12 +18,12 @@ const DISTANCES = [1, 5, 10, 25];
 export const Route = createFileRoute("/find")({
   head: () => ({
     meta: [
-      { title: "Find items near you — ScrapSpot" },
+      { title: "Find items near you — Scrap Request" },
       {
         name: "description",
         content: "Browse free reusable items on a map near you and filter by distance.",
       },
-      { property: "og:title", content: "Find items near you — ScrapSpot" },
+      { property: "og:title", content: "Find items near you — Scrap Request" },
       {
         property: "og:description",
         content: "Map-based discovery of free reusable items within 1 to 25 miles.",

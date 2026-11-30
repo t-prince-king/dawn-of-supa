@@ -21,12 +21,12 @@ import { Card } from "@/components/ui/card";
 export const Route = createFileRoute("/my-listings")({
   head: () => ({
     meta: [
-      { title: "My listings — ScrapSpot" },
+      { title: "My listings — Scrap Request" },
       {
         name: "description",
-        content: "See the items you have posted on ScrapSpot and whether they are still available.",
+        content: "See the items you have posted on Scrap Request and whether they are still available.",
       },
-      { property: "og:title", content: "My listings — ScrapSpot" },
+      { property: "og:title", content: "My listings — Scrap Request" },
       {
         property: "og:description",
         content: "Your posted items, with their current availability.",

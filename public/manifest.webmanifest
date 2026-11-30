@@ -1,6 +1,6 @@
 {
-  "name": "ScrapSpot — Find What's Worth Saving",
-  "short_name": "ScrapSpot",
+  "name": "Scrap Request",
+  "short_name": "Scrap Request",
   "description": "Post unwanted reusable items with a photo and location for others to find and salvage.",
   "start_url": "/",
   "display": "standalone",

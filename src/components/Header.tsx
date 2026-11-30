@@ -35,7 +35,7 @@ export function Header() {
       <div className="mx-auto flex h-14 max-w-3xl items-center justify-between px-4">
         <Link to="/" className="flex items-center gap-2 font-bold text-foreground">
           <Recycle className="h-6 w-6 text-primary" />
-          <span className="text-lg">ScrapSpot</span>
+          <span className="text-lg">Scrap Request</span>
         </Link>
 
         <nav className="flex items-center gap-1">
