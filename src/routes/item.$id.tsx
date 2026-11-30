@@ -22,22 +22,46 @@ import { ImageViewer } from "@/components/ImageViewer";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { getSharePreview } from "@/lib/share-preview.functions";
+
+const SITE_URL = "https://dawn-of-supa.lovable.app";
 
 export const Route = createFileRoute("/item/$id")({
-  head: () => ({
-    meta: [
-      { title: "Item details — Scrap Request" },
-      {
-        name: "description",
-        content: "See the photo, description and approximate location of a free item on Scrap Request.",
-      },
-      { property: "og:title", content: "Item details — Scrap Request" },
-      {
-        property: "og:description",
-        content: "Photo, description and directions for a free reusable item.",
-      },
-    ],
-  }),
+  // Runs on the server, so link previews (Facebook, WhatsApp…) see the real photo.
+  loader: async ({ params }) => {
+    try {
+      return await getSharePreview({ data: { id: params.id } });
+    } catch {
+      return null;
+    }
+  },
+  head: ({ params, loaderData }) => {
+    const pageUrl = `${SITE_URL}/item/${params.id}`;
+    const title = loaderData?.title ?? "Item details — Scrap Request";
+    const description =
+      loaderData?.description ??
+      "See the photo, description and approximate location of a free item on Scrap Request.";
+    const image = loaderData?.image ?? `${SITE_URL}/icons/icon-512.png`;
+    return {
+      meta: [
+        { title },
+        { name: "description", content: description },
+        { property: "og:title", content: title },
+        { property: "og:description", content: description },
+        { property: "og:type", content: "article" },
+        { property: "og:url", content: pageUrl },
+        { property: "og:site_name", content: "Scrap Request" },
+        { property: "og:image", content: image },
+        { name: "twitter:card", content: loaderData?.image ? "summary_large_image" : "summary" },
+        { name: "twitter:title", content: title },
+        { name: "twitter:description", content: description },
+        { name: "twitter:image", content: image },
+      ],
+      links: [{ rel: "canonical", href: pageUrl }],
+    };
+  },
+  errorComponent: () => <p className="p-8 text-center text-sm">This item didn't load.</p>,
+  notFoundComponent: () => <p className="p-8 text-center text-sm">Item not found.</p>,
   component: ItemPage,
 });
 

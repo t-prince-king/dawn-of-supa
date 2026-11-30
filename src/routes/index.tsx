@@ -104,6 +104,12 @@ function Home() {
         <div className="mt-8">
           <PremiumSection />
         </div>
+
+        <footer className="mt-8 flex justify-center gap-4 text-xs text-muted-foreground">
+          <Link to="/about" className="hover:text-foreground">About</Link>
+          <Link to="/terms" className="hover:text-foreground">Terms</Link>
+          <Link to="/privacy" className="hover:text-foreground">Privacy</Link>
+        </footer>
       </main>
 
       <InstallPrompt />

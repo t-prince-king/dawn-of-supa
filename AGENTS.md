@@ -8,3 +8,5 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Listing share previews: item.$id loader calls getSharePreview (src/lib/share-preview.functions.ts, public key, server-side) so crawlers get og tags with a 30-day signed photo URL; never include location or poster info.
