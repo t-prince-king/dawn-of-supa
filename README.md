@@ -22,3 +22,19 @@ cd <repository-name>
 npm i
 npm run dev
 ```
+
+## Google sign-in setup
+
+The sign-in page uses Supabase Auth's Google OAuth provider. To enable it:
+
+1. In Google Cloud Console, create an OAuth 2.0 Client ID for a Web application.
+2. Add `https://<your-supabase-project-ref>.supabase.co/auth/v1/callback` as an
+   authorized redirect URI in Google Cloud Console.
+3. In Supabase, open **Authentication → Providers → Google**, enable the
+   provider, and enter the Google client ID and client secret.
+4. In Supabase **Authentication → URL Configuration**, add your app URLs (for
+   example `http://localhost:5173/auth` and `https://<your-app-domain>/auth`)
+   to the allowed redirect URLs.
+
+The app returns to `/auth` after Google authentication, then records the
+user's current terms acceptance before continuing.

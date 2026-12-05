@@ -1,6 +1,6 @@
-// Sign in / sign up page (email + password).
+// Sign in / sign up page.
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { hasAcceptedCurrentTerms, recordTermsAcceptance } from "@/lib/terms";
@@ -20,7 +20,10 @@ export const Route = createFileRoute("/auth")({
         content: "Sign in or create a free Scrap Request account to post reusable items near you.",
       },
       { property: "og:title", content: "Sign in — Scrap Request" },
-      { property: "og:description", content: "Create a free account to post items on Scrap Request." },
+      {
+        property: "og:description",
+        content: "Create a free account to post items on Scrap Request.",
+      },
     ],
   }),
   component: AuthPage,
@@ -28,6 +31,7 @@ export const Route = createFileRoute("/auth")({
 
 function AuthPage() {
   const navigate = useNavigate();
+  const googleCallbackHandled = useRef(false);
   const [isSignUp, setIsSignUp] = useState(false);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -35,6 +39,62 @@ function AuthPage() {
   const [checkEmail, setCheckEmail] = useState(false);
   const [acceptedTerms, setAcceptedTerms] = useState(false);
   const [termsError, setTermsError] = useState("");
+
+  useEffect(() => {
+    const googleTermsKey = "google-oauth-terms-accepted";
+    const termsWereAccepted = window.sessionStorage.getItem(googleTermsKey) === "true";
+    if (window.sessionStorage.getItem(googleTermsKey) === null || googleCallbackHandled.current) {
+      return;
+    }
+
+    googleCallbackHandled.current = true;
+    setBusy(true);
+
+    async function completeGoogleSignIn() {
+      const { data, error } = await supabase.auth.getSession();
+      if (error) {
+        window.sessionStorage.removeItem(googleTermsKey);
+        setBusy(false);
+        toast.error(error.message);
+        return;
+      }
+
+      const userId = data.session?.user.id;
+      if (!userId) {
+        window.sessionStorage.removeItem(googleTermsKey);
+        setBusy(false);
+        return;
+      }
+
+      const alreadyAccepted = await hasAcceptedCurrentTerms(userId);
+      if (!alreadyAccepted && !termsWereAccepted) {
+        await supabase.auth.signOut();
+        setTermsError(
+          "Please tick the box to confirm you are 18 or older and accept the terms, then sign in again.",
+        );
+        window.sessionStorage.removeItem(googleTermsKey);
+        setBusy(false);
+        return;
+      }
+
+      if (!alreadyAccepted) {
+        const recordError = await recordTermsAcceptance(userId);
+        if (recordError) {
+          await failAndSignOut(recordError);
+          window.sessionStorage.removeItem(googleTermsKey);
+          setBusy(false);
+          return;
+        }
+      }
+
+      window.sessionStorage.removeItem(googleTermsKey);
+      setBusy(false);
+      toast.success("Welcome!");
+      navigate({ to: "/" });
+    }
+
+    void completeGoogleSignIn();
+  }, [navigate]);
 
   // Signs the user out when acceptance could not be saved, so nobody gets
   // access without a recorded acceptance.
@@ -59,6 +119,23 @@ function AuthPage() {
       return false;
     }
     return true;
+  }
+
+  async function signInWithGoogle() {
+    setTermsError("");
+    setBusy(true);
+    window.sessionStorage.setItem("google-oauth-terms-accepted", String(acceptedTerms));
+
+    const { error } = await supabase.auth.signInWithOAuth({
+      provider: "google",
+      options: { redirectTo: `${window.location.origin}/auth` },
+    });
+
+    if (error) {
+      window.sessionStorage.removeItem("google-oauth-terms-accepted");
+      setBusy(false);
+      toast.error(error.message);
+    }
   }
 
   // Sends the email + password to the backend.
@@ -147,8 +224,8 @@ function AuthPage() {
         <main className="mx-auto max-w-md px-4 py-12 text-center">
           <h1 className="text-2xl font-bold text-foreground">Check your email</h1>
           <p className="mt-2 text-sm text-muted-foreground">
-            We sent a confirmation link to {email}. Click it to verify your account, then come
-            back and sign in to post items.
+            We sent a confirmation link to {email}. Click it to verify your account, then come back
+            and sign in to post items.
           </p>
           <Button
             className="mt-6"
@@ -177,6 +254,40 @@ function AuthPage() {
         </p>
 
         <Card className="mt-6 p-5">
+          <Button
+            type="button"
+            variant="outline"
+            className="w-full"
+            onClick={signInWithGoogle}
+            disabled={busy}
+          >
+            <svg aria-hidden="true" viewBox="0 0 24 24" className="size-4">
+              <path
+                fill="#4285F4"
+                d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.27-4.75 3.27-8.1Z"
+              />
+              <path
+                fill="#34A853"
+                d="M12 23c2.97 0 5.46-.98 7.28-2.65l-3.57-2.77c-.99.66-2.25 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.15v2.84A11 11 0 0 0 12 23Z"
+              />
+              <path
+                fill="#FBBC05"
+                d="M5.84 14.11a6.6 6.6 0 0 1 0-4.22V7.05H2.15a11 11 0 0 0 0 9.9l3.69-2.84Z"
+              />
+              <path
+                fill="#EA4335"
+                d="M12 4.36c1.62 0 3.08.56 4.23 1.67l3.16-3.16C17.45 1.09 14.97 0 12 0A11 11 0 0 0 2.15 7.05l3.69 2.84C6.71 7.29 9.14 4.36 12 4.36Z"
+              />
+            </svg>
+            Continue with Google
+          </Button>
+
+          <div className="my-4 flex items-center gap-3 text-xs text-muted-foreground">
+            <span className="h-px flex-1 bg-border" />
+            OR CONTINUE WITH EMAIL
+            <span className="h-px flex-1 bg-border" />
+          </div>
+
           <form onSubmit={submit} className="grid gap-4">
             <div className="grid gap-1.5">
               <Label htmlFor="email">Email</Label>
