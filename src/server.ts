@@ -9,7 +9,6 @@ type ServerEntry = {
 
 let serverEntryPromise: Promise<ServerEntry> | undefined;
 
-// This is a workaround for the fact that the server entry module is not available at build time, so we have to dynamically import it at runtime. This is necessary because the server entry module may be built with different settings than the rest of the application, and we want to ensure that we are using the correct version of the module.
 async function getServerEntry(): Promise<ServerEntry> {
   if (!serverEntryPromise) {
     serverEntryPromise = import("@tanstack/react-start/server-entry").then(
