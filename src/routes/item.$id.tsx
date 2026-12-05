@@ -24,7 +24,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { getSharePreview } from "@/lib/share-preview.functions";
 
-const SITE_URL = "https://dawn-of-supa.lovable.app";
+const SITE_URL = "https://scraprequest.com";
 
 export const Route = createFileRoute("/item/$id")({
   // Runs on the server, so link previews (Facebook, WhatsApp…) see the real photo.

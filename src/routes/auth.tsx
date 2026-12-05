@@ -123,6 +123,12 @@ function AuthPage() {
 
   async function signInWithGoogle() {
     setTermsError("");
+    if (!acceptedTerms) {
+      setTermsError(
+        "Please tick the box to confirm you are 18 or older and accept the Terms of Service and Privacy Policy.",
+      );
+      return;
+    }
     setBusy(true);
     window.sessionStorage.setItem("google-oauth-terms-accepted", String(acceptedTerms));
 
@@ -254,12 +260,21 @@ function AuthPage() {
         </p>
 
         <Card className="mt-6 p-5">
+          <TermsCheckbox
+            checked={acceptedTerms}
+            onChange={(checked) => {
+              setAcceptedTerms(checked);
+              if (checked) setTermsError("");
+            }}
+          />
+          {termsError && <p className="mt-3 text-sm font-medium text-destructive">{termsError}</p>}
+
           <Button
             type="button"
             variant="outline"
-            className="w-full"
+            className="mt-4 w-full"
             onClick={signInWithGoogle}
-            disabled={busy}
+            disabled={!acceptedTerms || busy}
           >
             <svg aria-hidden="true" viewBox="0 0 24 24" className="size-4">
               <path
@@ -312,14 +327,6 @@ function AuthPage() {
                 placeholder="At least 6 characters"
               />
             </div>
-            <TermsCheckbox
-              checked={acceptedTerms}
-              onChange={(checked) => {
-                setAcceptedTerms(checked);
-                if (checked) setTermsError("");
-              }}
-            />
-            {termsError && <p className="text-sm font-medium text-destructive">{termsError}</p>}
             <Button type="submit" disabled={busy}>
               {busy ? "Please wait…" : isSignUp ? "Create account" : "Sign in"}
             </Button>
